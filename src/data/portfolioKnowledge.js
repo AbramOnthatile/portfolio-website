@@ -1,15 +1,13 @@
-import { cvFile, showcasedProjects } from '../data.js';
+import { cvFile, showcasedProjects, skillGroups } from '../data.js';
 
 const profile = {
   name: 'Abram Onthatile Mohlamonyane',
   role: 'Junior Software Developer and ICT Application Development graduate',
-  background: 'Abram is an ICT Application Development graduate from Cape Peninsula University of Technology with practical experience building web applications, APIs, backend systems, databases, and AI-related projects.',
+  background: 'Abram is an ICT Application Development graduate from Cape Peninsula University of Technology with Software Engineering training through CAPACITI and project-based experience developing full-stack applications, REST APIs, and relational data features.',
   education: [
     {
       qualification: 'Diploma in ICT Application Development',
-      institution: 'Cape Peninsula University of Technology (CPUT)',
-      completed: 2025,
-      graduated: 2026
+      institution: 'Cape Peninsula University of Technology (CPUT)'
     }
   ],
   experience: [
@@ -33,27 +31,30 @@ const profile = {
   ]
 };
 
-const additionalSkills = [
-  { category: 'Programming languages', items: ['Java', 'JavaScript', 'Python', 'PHP', 'Kotlin (basic)'] },
-  { category: 'Backend frameworks and runtimes', items: ['Spring Boot', 'Django', 'Flask', 'Laravel', 'Express.js', 'Node.js'] },
-  { category: 'Frontend technologies', items: ['React', 'Bootstrap', 'HTML5', 'CSS3', 'Material UI'] },
-  { category: 'Databases', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQLite'] },
-  { category: 'Developer tools', items: ['Git', 'GitHub', 'IntelliJ IDEA', 'Visual Studio Code'] }
-];
-
 export const portfolioKnowledge = {
   profile,
-  skills: additionalSkills.map(({ category, items }) => ({ category, items })),
-  languages: additionalSkills[0].items,
+  skills: skillGroups.map(({ name: category, items }) => ({ category, items: items.map(({ name }) => name) })),
+  languages: skillGroups[0].items.map(({ name }) => name),
+  training: {
+    organisation: 'CAPACITI',
+    programme: 'Software Engineering and Software Quality Assurance training',
+    topics: ['Manual testing', 'Test planning', 'Test case design', 'Functional testing', 'Bug reporting', 'API testing', 'Regression testing'],
+    evidenceStatus: 'No test plans, cases, defect reports, or execution records are currently published in the portfolio.'
+  },
   projects: showcasedProjects.map((project) => ({
     name: project.name,
     slug: project.slug,
     aliases: [...new Set([project.slug, ...project.name.split(/[—/]/).map((name) => name.trim())])],
     description: project.summary,
     overview: project.overview,
+    problem: project.problem,
+    solution: project.solution,
     role: project.role,
     features: project.features,
     technologies: project.technologies,
+    technologyNote: project.technologyNote || null,
+    architecture: project.architecture,
+    repositoryStatus: project.repositoryStatus || null,
     repository: project.repository || null,
     demo: project.demo || null,
     detailUrl: `#/projects/${project.slug}`
@@ -65,7 +66,6 @@ export const portfolioKnowledge = {
     { name: 'Python', aliases: ['python', 'py'] },
     { name: 'Java', aliases: ['java'] },
     { name: 'PHP', aliases: ['php'] },
-    { name: 'Kotlin', aliases: ['kotlin'] },
     { name: 'HTML5', aliases: ['html', 'html5'] },
     { name: 'CSS3', aliases: ['css', 'css3'] },
     { name: 'Bootstrap', aliases: ['bootstrap', 'bootstrap 5'] },
@@ -76,11 +76,17 @@ export const portfolioKnowledge = {
     { name: 'Node.js', aliases: ['node', 'node js'] },
     { name: 'Material UI', aliases: ['material ui', 'mui'] },
     { name: 'MySQL', aliases: ['mysql'] },
-    { name: 'PostgreSQL', aliases: ['postgresql', 'postgres'] },
-    { name: 'MongoDB', aliases: ['mongodb', 'mongo'] },
     { name: 'SQLite', aliases: ['sqlite'] },
-    { name: 'Machine Learning', aliases: ['machine learning', 'ml'] },
+    { name: 'Apache Derby', aliases: ['derby'] },
     { name: 'REST APIs', aliases: ['rest api', 'rest apis', 'api', 'apis'] },
+    { name: 'Manual Testing', aliases: ['manual testing'] },
+    { name: 'Test Planning', aliases: ['test planning'] },
+    { name: 'Test Case Design', aliases: ['test case design', 'test cases'] },
+    { name: 'Functional Testing', aliases: ['functional testing'] },
+    { name: 'Bug Reporting', aliases: ['bug reporting', 'defect report'] },
+    { name: 'API Testing', aliases: ['api testing'] },
+    { name: 'Regression Testing', aliases: ['regression testing'] },
+    { name: 'Postman', aliases: ['postman'] },
     { name: 'Git', aliases: ['git'] },
     { name: 'GitHub', aliases: ['github'] },
     { name: 'IntelliJ IDEA', aliases: ['intellij', 'intellij idea'] },

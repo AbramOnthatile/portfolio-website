@@ -5,9 +5,9 @@ import { showcasedProjects, skillGroups } from '../data.js';
 
 const commands = {
   help: ['about  /  projects  /  skills  /  contact  /  clear'],
-  about: ['Abram Onthatile Mohlamonyane', 'ICT Application Development graduate · Cape Town, South Africa'],
+  about: ['Abram Onthatile Mohlamonyane', 'CPUT ICT Application Development graduate · CAPACITI Software Engineering training'],
   projects: showcasedProjects.map(({ name }) => name),
-  skills: skillGroups.flatMap(({ items }) => items).filter((skill, index, skills) => skills.indexOf(skill) === index),
+  skills: skillGroups.flatMap(({ items }) => items.map(({ name }) => name)),
   contact: ['onthatileabram@gmail.com']
 };
 

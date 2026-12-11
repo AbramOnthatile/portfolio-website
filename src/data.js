@@ -58,16 +58,22 @@ export const projects = [
     art: 'fashion',
     summary: 'A clothing storefront demonstrating product listings, authentication, order handling, and admin functionality.',
     categories: ['fullstack', 'web', 'backend', 'frontend'],
-    technologies: ['Django', 'React', 'Python', 'Authentication'],
+    technologies: ['Django REST Framework', 'React', 'Python', 'SQLite / PostgreSQL'],
     overview: 'Hoodline is a clothing e-commerce project built to demonstrate a complete storefront workflow with product listing, user access, orders, and admin functionality.',
     role: 'I worked as a developer building a practical online shopping experience with attention to user flow, product structure, and system reliability.',
     developed: 'The storefront and commerce workflow, including product browsing, order handling, and the interface structure required for an e-commerce platform.',
-    problem: 'Online shops can feel fragmented when product management, authentication, and order handling are not unified into a clear system.',
-    solution: 'Core e-commerce building blocks are brought together so users can browse, purchase, and manage transactions in a clearer way.',
+    problem: 'Product browsing, account access, and order management need to work together in a consistent storefront.',
+    solution: 'A React storefront uses Django REST endpoints for product, account, and order workflows, with API helpers normalising data for the interface.',
     features: ['Product catalog and store layout', 'User authentication and account access', 'Order handling and admin management', 'Storefront UI and interaction flow'],
     process: 'Used a practical full-stack approach, combining frontend design and backend data handling to simulate a functioning storefront.',
-    challenge: 'Creating a consistent shopping experience while making authentication, order logic, and the product model work smoothly together.',
+    challenge: 'Keeping product and order data consistent as API responses move between the Django backend and React storefront.',
     learned: 'I developed stronger skills in full-stack commerce systems and aligning user experience with backend logic.',
+    architecture: {
+      frontend: 'React storefront built with Vite; separate API modules handle product, order, and admin requests.',
+      backend: 'Django REST Framework apps provide account, product, and order endpoints, with token and session authentication.',
+      database: 'SQLite by default; the Django settings also support PostgreSQL through the USE_POSTGRES environment setting.',
+      api: 'The frontend calls the project’s Django REST API for catalog, account, and order operations. No third-party service integration is documented.'
+    },
     repository: 'https://github.com/AbramOnthatile/local-clothing.git',
     demo: 'https://hoodlinelocal.netlify.app/'
   },
@@ -78,16 +84,22 @@ export const projects = [
     art: 'pathfinder',
     summary: 'An AI-assisted career and project pathway tool that maps user interests to practical next steps.',
     categories: ['ai', 'web', 'frontend'],
-    technologies: ['AI', 'Python', 'JavaScript', 'UX Design', 'Web Interface'],
-    overview: 'PathFinder AI is an AI-focused application prototype created to solve a real-world problem through a simple, practical user experience.',
+    technologies: [],
+    technologyNote: 'The public repository contains a README but no implementation files, so its programming languages and framework stack are not documented.',
+    overview: 'PathFinder AI is described in its public README as a conversational assistant for South African youth exploring education, employment, skills development, and entrepreneurship pathways.',
     role: 'I helped shape the product idea into a working interface and kept the user journey clear, helpful, and easy to understand.',
-    developed: 'An AI-assisted user flow that helps people move through a problem-solving process in a structured and accessible way.',
-    problem: 'People benefit from support tools that are simple, practical, and aligned with the challenge they are trying to solve.',
-    solution: 'An AI-assisted workflow illustrates how intelligent tools can support problem solving in a practical, accessible way.',
-    features: ['AI-driven problem-solving flow', 'User-focused interface', 'Practical real-world use case', 'Clear concept validation'],
-    process: 'Identified a user need, designed a usable interaction, implemented the concept, and refined the product around the experience.',
-    challenge: 'Balancing technical capability with simplicity so the AI flow stayed useful and understandable.',
-    learned: 'I gained a stronger understanding of shaping AI tools around user problems and communicating product value clearly.',
+    developed: 'A conversational guidance concept that considers a user’s education, skills, interests, goals, location, experience, and challenges.',
+    problem: 'Young people need relevant guidance as they explore education, employment, skills development, and entrepreneurship.',
+    solution: 'The README describes a conversational assistant that uses a person’s background and goals to provide tailored pathway guidance.',
+    features: ['Conversational guidance', 'Personalised education and employment pathways', 'Skills development and entrepreneurship options'],
+    challenge: 'Implementation challenges are not described in the publicly available README.',
+    architecture: {
+      frontend: 'Not documented in the accessible repository.',
+      backend: 'Not documented in the accessible repository.',
+      database: 'The public README does not identify a database.',
+      api: 'The README describes a conversational AI assistant but does not specify an AI provider, API, or integration.'
+    },
+    repositoryStatus: 'The linked public repository contains a README only; source-level architecture and implementation details are not available there.',
     repository: 'https://github.com/AbramOnthatile/pathfinder',
     demo: 'https://pathfinder-oput7928.manus.space/'
   },
@@ -115,19 +127,26 @@ export const projects = [
     name: 'AI Kitchen Recipe Generator',
     badge: 'AI PRODUCT',
     art: 'pathfinder',
-    summary: 'An AI cooking assistant that turns ingredients on hand into a tailored recipe, complete with a generated dish photo, nutrition, and a printable recipe.',
+    summary: 'A recipe builder that lets users enter ingredients and choose dietary, meal-type, and cooking-time preferences.',
     categories: ['ai', 'web', 'frontend'],
-    technologies: ['React', 'TypeScript', 'TanStack Start', 'Tailwind CSS', 'Lovable AI'],
-    overview: 'KitchenChef turns the ingredients users already have into a complete AI-generated recipe, with dietary and meal-type preferences, a time limit, nutrition estimates, and a generated food photo.',
-    role: 'I built the cooking workflow from ingredient selection through recipe generation, image creation, and recipe export.',
-    developed: 'A full-stack recipe generator that returns structured ingredients, pantry staples, cooking steps, serving details, nutrition estimates, and a matching dish photo.',
-    problem: 'Choosing what to cook can be difficult when users need to work with ingredients on hand while respecting dietary preferences and limited time.',
-    solution: 'KitchenChef combines ingredient input with diet, meal type, and maximum-time filters, then generates a structured recipe and a photo of the finished dish.',
-    features: ['Add ingredients manually or use quick-add suggestions', 'Filter by diet, meal type, and maximum cooking time', 'Generate recipes with quantities, pantry staples, steps, and nutrition estimates', 'Create a food photo that matches the generated recipe', 'Copy recipes or save them as PDFs', 'Browse the prompts and structured output schema in the prompt library'],
-    process: 'Built the interface around a short ingredient-and-preference flow, then used structured AI output for consistent recipe details and a second image-generation step based on each recipe.',
-    challenge: 'Keeping generated recipes useful and consistent while respecting ingredient, dietary, meal-type, and time constraints, then creating an image that matches the dish.',
-    learned: 'I strengthened my experience with structured AI responses, server-side AI integrations, image generation, and designing practical end-to-end product workflows.',
-    repository: 'https://github.com/AbramOnthatile/AI-Kitchen-Recipe-Generator',
+    technologies: ['React', 'TypeScript', 'TanStack Start', 'Tailwind CSS'],
+    technologyNote: 'These technologies are listed in the existing portfolio. The linked source repository is unavailable, so the stack could not be checked against implementation files.',
+    overview: 'The live KitchenChef demo presents a recipe builder where users enter ingredients and choose dietary preferences, meal type, and a maximum cooking time before requesting a recipe.',
+    role: 'I built the ingredient and preference flow shown in the live demo, from ingredient entry to recipe-request settings.',
+    developed: 'The live interface supports ingredient entry and quick-add suggestions, with controls for dietary preferences, meal type, and maximum cooking time.',
+    problem: 'Choosing a meal can be difficult when people want to use ingredients they already have and account for dietary needs or available time.',
+    solution: 'A focused recipe-builder interface collects ingredients and preferences before the user requests a recipe.',
+    features: ['Enter ingredients manually or choose quick-add suggestions', 'Select a dietary preference', 'Choose a meal type', 'Set a maximum cooking time', 'Open the prompt library'],
+    process: 'The live interface groups ingredient entry and meal preferences into a single recipe request flow.',
+    challenge: 'Collecting ingredients, dietary preferences, meal type, and time constraints without making the recipe request cumbersome.',
+    architecture: {
+      frontend: 'The live demo shows a recipe-builder interface. Source-level component and framework architecture could not be verified.',
+      backend: 'Not documented in the accessible live demo; the linked source repository is unavailable.',
+      database: 'No database technology is documented in the accessible project information.',
+      api: 'The demo presents an AI recipe workflow, but the AI provider, endpoint, and integration details are not documented.'
+    },
+    repositoryStatus: 'The GitHub URL listed for this project currently returns 404. A working public repository link is needed before source details can be verified.',
+    repository: null,
     demo: 'https://pixel-perfect-replay-017.lovable.app/'
   },
   {
@@ -187,44 +206,77 @@ export const projects = [
 export const showcasedProjects = projects.filter(({ slug }) => ['hoodline', 'pathfinder-ai', 'ai-kitchen-recipe-generator'].includes(slug));
 
 export const skillGroups = [
-  { name: 'Programming languages', icon: 'code', items: ['Java', 'JavaScript', 'Python', 'PHP'] },
-  { name: 'Frontend development', icon: 'layout', items: ['HTML', 'CSS', 'React', 'Bootstrap', 'Material UI'] },
-  { name: 'Backend development', icon: 'server', items: ['Spring Boot', 'Django', 'Flask', 'Laravel', 'Express.js', 'Node.js', 'REST APIs'] },
-  { name: 'Databases', icon: 'database', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQLite'] },
-  { name: 'Tools & technologies', icon: 'workflow', items: ['Git', 'GitHub', 'Vite', 'NFC', 'Tailwind CSS'] },
-  { name: 'Data & product skills', icon: 'sparkles', items: ['Machine Learning', 'Generative AI', 'Data Handling', 'UI/UX'] }
-];
-
-export const frameworkGroups = [
   {
-    name: 'Backend Frameworks',
-    description: 'Server-side frameworks and runtime tools for building web applications and APIs.',
+    name: 'Programming Languages',
+    icon: 'code',
+    description: 'Languages used in application logic and web development.',
     items: [
-      { name: 'Spring Boot', icon: 'springboot', description: 'Java framework for production-ready services and APIs.' },
-      { name: 'Django', icon: 'django', description: 'Python framework for building full-featured web applications.' },
-      { name: 'Flask', icon: 'flask', description: 'Lightweight Python framework for web apps and APIs.' },
-      { name: 'Laravel', icon: 'laravel', description: 'PHP framework for web application development.' },
-      { name: 'Express.js', icon: 'express', description: 'Minimal web framework for Node.js.' },
-      { name: 'Node.js', icon: 'nodedotjs', description: 'JavaScript runtime for server-side applications.' }
+      { name: 'Java', icon: 'java', description: 'Object-oriented programming and backend application development.' },
+      { name: 'JavaScript', icon: 'javascript', description: 'Interactive interfaces and application behavior.' },
+      { name: 'Python', icon: 'python', description: 'Backend development, scripting, and application logic.' },
+      { name: 'PHP', icon: 'php', description: 'Server-side scripting and web application development.' },
+      { name: 'HTML5', icon: 'html5', description: 'Structuring semantic content for web pages.' },
+      { name: 'CSS3', icon: 'css', description: 'Styling responsive layouts and interface details.' },
+      { name: 'SQL', icon: 'database', description: 'Writing relational queries and working with structured data.' }
+    ]
+  },
+  {
+    name: 'Backend Frameworks & Technologies',
+    icon: 'server',
+    description: 'Tools for server-side applications and REST API development.',
+    items: [
+      { name: 'Spring Boot', icon: 'springboot', description: 'Building Java backend applications and RESTful APIs.' },
+      { name: 'Django', icon: 'django', description: 'Building structured web applications with Python.' },
+      { name: 'Flask', icon: 'flask', description: 'Building lightweight Python web applications and APIs.' },
+      { name: 'Laravel', icon: 'laravel', description: 'Developing PHP web applications with a structured framework.' },
+      { name: 'Node.js', icon: 'nodedotjs', description: 'Running JavaScript on the server for application features.' },
+      { name: 'Express.js', icon: 'express', description: 'Creating routes and REST endpoints for Node.js applications.' }
     ]
   },
   {
     name: 'Frontend Frameworks & Libraries',
-    description: 'Component systems and interface tools for responsive web experiences.',
+    icon: 'layout',
+    description: 'Libraries and frameworks for building responsive user interfaces.',
     items: [
-      { name: 'React', icon: 'react', description: 'JavaScript library for building component-based interfaces.' },
-      { name: 'Bootstrap', icon: 'bootstrap', description: 'Responsive CSS framework with a reusable component system.' },
-      { name: 'Material UI (MUI)', icon: 'mui', description: 'React component library implementing Material Design.' }
+      { name: 'React', icon: 'react', description: 'Developing reusable components and interactive user interfaces.' },
+      { name: 'Bootstrap', icon: 'bootstrap', description: 'Building responsive layouts with reusable interface components.' },
+      { name: 'Material UI', icon: 'mui', description: 'Composing React interfaces with Material Design components.' }
     ]
   },
   {
-    name: 'Other Technologies',
-    description: 'Core web standards and everyday development tools.',
+    name: 'Databases',
+    icon: 'database',
+    description: 'Relational data storage and query fundamentals.',
     items: [
-      { name: 'HTML5', icon: 'html5', description: 'Markup standard for structuring web content.' },
-      { name: 'CSS3', icon: 'css', description: 'Style-sheet technology for layout and visual presentation.' },
-      { name: 'Git', icon: 'git', description: 'Distributed version control for tracking source changes.' },
-      { name: 'GitHub', icon: 'github', description: 'Platform for hosting and collaborating on Git repositories.' }
+      { name: 'MySQL', icon: 'mysql', description: 'Working with relational schemas, queries, and application data.' },
+      { name: 'SQLite', icon: 'sqlite', description: 'Using a lightweight relational database for application data.' },
+      { name: 'Apache Derby', icon: 'database', description: 'Working with relational tables, queries, and structured application data.' }
+    ]
+  },
+  {
+    name: 'Software Testing & Quality Assurance',
+    icon: 'testing',
+    description: 'Practices covered through software quality assurance training at CAPACITI.',
+    items: [
+      { name: 'Manual Testing', icon: 'manual-testing', description: 'Checking application behavior against expected outcomes.' },
+      { name: 'Test Planning', icon: 'test-planning', description: 'Defining testing scope, scenarios, and expected results.' },
+      { name: 'Test Case Design', icon: 'test-cases', description: 'Writing repeatable steps with clear expected outcomes.' },
+      { name: 'Functional Testing', icon: 'functional-testing', description: 'Checking features against their stated requirements.' },
+      { name: 'Bug Reporting', icon: 'bug-reporting', description: 'Recording reproducible steps and observed results.' },
+      { name: 'API Testing', icon: 'api-testing', description: 'Inspecting endpoint requests, responses, and error behavior.' },
+      { name: 'Regression Testing', icon: 'regression-testing', description: 'Rechecking existing flows after a change.' }
+    ]
+  },
+  {
+    name: 'Development Tools',
+    icon: 'workflow',
+    description: 'Tools used to write code, manage changes, and inspect APIs.',
+    items: [
+      { name: 'Git', icon: 'git', description: 'Tracking code changes and working with version history.' },
+      { name: 'GitHub', icon: 'github', description: 'Hosting repositories and collaborating on source code.' },
+      { name: 'Visual Studio Code', icon: 'visualstudiocode', description: 'Editing and debugging application code.' },
+      { name: 'IntelliJ IDEA', icon: 'intellijidea', description: 'Developing and navigating Java applications.' },
+      { name: 'Postman', icon: 'postman', description: 'Sending API requests and inspecting responses.' }
     ]
   }
 ];

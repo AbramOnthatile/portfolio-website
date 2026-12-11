@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Badge, Button, Card, Col, Container, Modal, Row, Toast, ToastContainer } from 'react-bootstrap';
-import { ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, BriefcaseBusiness, Code2, Database, Download, GitBranch, GraduationCap, LayoutTemplate, Mail, MapPin, Server, Workflow } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, CheckCircle2, Code2, Database, Download, GitBranch, GraduationCap, LayoutTemplate, Mail, MapPin, Server, Workflow } from 'lucide-react';
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import ChatbotWidget from './components/ChatbotWidget.jsx';
 import ContactForm from './components/ContactForm.jsx';
@@ -10,7 +10,7 @@ import ProjectCard from './components/ProjectCard.jsx';
 import SiteFooter from './components/SiteFooter.jsx';
 import SiteHeader from './components/SiteHeader.jsx';
 import { ToastContext } from './components/ToastContext.jsx';
-import { certificates, cvFile, frameworkGroups, profileImage, projects, showcasedProjects, skillGroups } from './data.js';
+import { certificates, cvFile, profileImage, projects, showcasedProjects, skillGroups } from './data.js';
 
 const pageTitles = {
   '/': 'Abram Mohlamonyane | Software Developer',
@@ -54,7 +54,7 @@ const skillIcons = {
   server: Server,
   database: Database,
   workflow: Workflow,
-  sparkles: BrainCircuit
+  testing: CheckCircle2
 };
 
 function HomePage() {
@@ -67,7 +67,7 @@ function HomePage() {
             <Col lg={7} className="hero-copy">
               <p className="hero-overline"><span /> SOFTWARE DEVELOPER · CAPE TOWN, ZA</p>
               <h1>Hello, I&apos;m<br /><span>Abram.</span></h1>
-              <p className="hero-role">Backend &amp; Full-Stack Development</p>
+              <p className="hero-role">Backend &amp; Full-Stack Developer</p>
               <p className="hero-summary">I&apos;m an ICT Application Development graduate who enjoys building dependable web applications, thoughtful backend systems, and software that solves practical problems.</p>
               <div className="hero-actions">
                 <Button as={Link} to="/projects" className="button-primary">View projects <ArrowRight size={17} /></Button>
@@ -98,18 +98,18 @@ function HomePage() {
       </section>
 
       <section className="about-band">
-        <Container><Row className="g-5 align-items-start"><Col lg={4}><p className="eyebrow"><span /> A LITTLE ABOUT ME</p><h2>Curiosity,<br />with a <em>purpose.</em></h2></Col><Col lg={8}><p className="about-lede">I&apos;m a software developer and ICT Application Development graduate from Cape Peninsula University of Technology.</p><p className="about-copy">I like working where product thinking meets engineering: understanding the problem, shaping a clear user flow, and building the systems that make it work. My project experience spans web applications, APIs, data, and backend development.</p><Link className="text-link" to="/about">More about Abram <ArrowRight size={16} /></Link></Col></Row></Container>
+        <Container><Row className="g-5 align-items-start"><Col lg={4}><p className="eyebrow"><span /> A LITTLE ABOUT ME</p><h2>Curiosity,<br />with a <em>purpose.</em></h2></Col><Col lg={8}><p className="about-lede">I&apos;m an ICT Application Development graduate from CPUT with Software Engineering training through CAPACITI.</p><p className="about-copy">I&apos;ve developed full-stack applications and worked with REST APIs and relational data. I&apos;m especially interested in backend development and software quality, and I enjoy troubleshooting, testing, and learning through practical work.</p><Link className="text-link" to="/about">More about Abram <ArrowRight size={16} /></Link></Col></Row></Container>
       </section>
 
       <section className="section-block skills-preview">
         <Container><div className="section-intro"><div><p className="eyebrow"><span /> TECHNICAL TOOLKIT</p><h2>Tools for the<br /><em>whole stack.</em></h2></div><Link className="text-link" to="/skills">View all skills <ArrowRight size={16} /></Link></div>
-          <Row className="g-3">{skillGroups.slice(0, 4).map((group) => { const Icon = skillIcons[group.icon]; return <Col sm={6} xl={3} key={group.name}><div className="skill-preview-item"><Icon size={20} /><span>{group.name}</span><strong>{group.items.slice(0, 3).join(' · ')}</strong></div></Col>; })}</Row>
+          <Row className="g-3">{skillGroups.slice(0, 4).map((group) => { const Icon = skillIcons[group.icon] || Code2; return <Col sm={6} xl={3} key={group.name}><div className="skill-preview-item"><Icon size={20} /><span>{group.name}</span><strong>{group.items.slice(0, 3).map(({ name }) => name).join(' · ')}</strong></div></Col>; })}</Row>
         </Container>
       </section>
 
       <section className="journey-band">
         <Container><div className="section-intro"><div><p className="eyebrow"><span /> EDUCATION &amp; EXPERIENCE</p><h2>Grounded in learning.<br /><em>Proven in projects.</em></h2></div><Link className="text-link" to="/cv">View CV <ArrowUpRight size={15} /></Link></div>
-          <div className="journey-list"><article className="journey-item"><div className="journey-marker"><GraduationCap size={19} /></div><div><span className="journey-date">2025 · EDUCATION</span><h3>Diploma in ICT Application Development</h3><p>Cape Peninsula University of Technology</p></div><span className="journey-index">01</span></article><article className="journey-item"><div className="journey-marker"><BriefcaseBusiness size={19} /></div><div><span className="journey-date">PROJECT-BASED EXPERIENCE</span><h3>Applied software development</h3><p>Hands-on work across web applications, backend systems, APIs, databases, and AI-related projects.</p></div><span className="journey-index">02</span></article></div>
+          <div className="journey-list"><article className="journey-item"><div className="journey-marker"><GraduationCap size={19} /></div><div><span className="journey-date">EDUCATION</span><h3>ICT Application Development graduate</h3><p>Cape Peninsula University of Technology</p></div><span className="journey-index">01</span></article><article className="journey-item"><div className="journey-marker"><BriefcaseBusiness size={19} /></div><div><span className="journey-date">SOFTWARE ENGINEERING &amp; QA TRAINING</span><h3>CAPACITI</h3><p>Training in software engineering and software quality assurance practices.</p></div><span className="journey-index">02</span></article><article className="journey-item"><div className="journey-marker"><Code2 size={19} /></div><div><span className="journey-date">PROJECT-BASED EXPERIENCE</span><h3>Applied software development</h3><p>Hands-on work across full-stack applications, backend systems, APIs, and relational data.</p></div><span className="journey-index">03</span></article></div>
         </Container>
       </section>
 
@@ -122,8 +122,8 @@ function AboutPage() {
   return (
     <Container className="page-container">
       <PageHeading eyebrow="TECHNOVERSE / ABOUT" title={<>A practical developer,<br /><span>curious by design.</span></>} description="I enjoy taking a real problem, understanding the people behind it, and building software that makes the next step easier." />
-      <Row className="g-5 about-layout"><Col lg={7}><div className="about-prose"><p className="panel-index">PROFILE / 001</p><h2>From software idea<br />to usable product.</h2><p>I am an ICT Application Development graduate from Cape Peninsula University of Technology. I&apos;m interested in software development, backend systems, web applications, and solving real-world problems through technology.</p><p>Across project work, I&apos;ve explored product flows, application logic, APIs, databases, and AI-related features. I value clear communication, reliable implementation, and learning through building.</p><div className="about-focus"><span>AREAS OF INTEREST</span><strong>Backend engineering · Full-stack products · Applied AI</strong></div></div></Col><Col lg={5}><div className="about-facts"><p className="panel-index">AT A GLANCE / 002</p><dl className="fact-list"><div><dt>Education</dt><dd>Diploma in ICT Application Development</dd></div><div><dt>Institution</dt><dd>Cape Peninsula University of Technology</dd></div><div><dt>Location</dt><dd>Cape Town, South Africa</dd></div><div><dt>Experience</dt><dd>Project-based software development</dd></div></dl><Button as={Link} to="/cv" variant="link" className="text-link p-0">View my CV <ArrowRight size={16} /></Button></div></Col></Row>
-      <section className="page-section"><div className="section-intro"><div><p className="eyebrow"><span /> EDUCATION &amp; EXPERIENCE</p><h2>A learning journey in practice.</h2></div></div><div className="journey-list"><article className="journey-item"><div className="journey-marker"><GraduationCap size={19} /></div><div><span className="journey-date">2025 · EDUCATION</span><h3>Diploma in ICT Application Development</h3><p>Cape Peninsula University of Technology</p></div><span className="journey-index">01</span></article><article className="journey-item"><div className="journey-marker"><BriefcaseBusiness size={19} /></div><div><span className="journey-date">PROJECT-BASED EXPERIENCE</span><h3>Applied software development</h3><p>Practical work across full-stack applications, backend systems, APIs, databases, and AI-related projects.</p></div><span className="journey-index">02</span></article></div></section>
+      <Row className="g-5 about-layout"><Col lg={7}><div className="about-prose"><p className="panel-index">PROFILE / 001</p><h2>From software idea<br />to usable product.</h2><p>I am an ICT Application Development graduate from Cape Peninsula University of Technology (CPUT), with Software Engineering training through CAPACITI.</p><p>My project work includes developing full-stack applications, building REST APIs, integrating services, and working with relational databases. I am particularly interested in backend development and software quality.</p><p>I enjoy troubleshooting problems, testing application behavior, and improving my work through feedback and continued learning. My CAPACITI training also introduced software quality assurance practices, including test planning, test case design, functional and API testing, regression testing, and bug reporting.</p><div className="about-focus"><span>AREAS OF INTEREST</span><strong>Backend development · REST APIs · Relational databases · Software quality</strong></div></div></Col><Col lg={5}><div className="about-facts"><p className="panel-index">AT A GLANCE / 002</p><dl className="fact-list"><div><dt>Education</dt><dd>ICT Application Development graduate</dd></div><div><dt>Institution</dt><dd>Cape Peninsula University of Technology (CPUT)</dd></div><div><dt>Training</dt><dd>Software Engineering through CAPACITI</dd></div><div><dt>Location</dt><dd>Cape Town, South Africa</dd></div><div><dt>Experience</dt><dd>Project-based full-stack development</dd></div></dl><Button as={Link} to="/cv" variant="link" className="text-link p-0">View my CV <ArrowRight size={16} /></Button></div></Col></Row>
+      <section className="page-section"><div className="section-intro"><div><p className="eyebrow"><span /> EDUCATION &amp; EXPERIENCE</p><h2>A learning journey in practice.</h2></div></div><div className="journey-list"><article className="journey-item"><div className="journey-marker"><GraduationCap size={19} /></div><div><span className="journey-date">EDUCATION</span><h3>ICT Application Development graduate</h3><p>Cape Peninsula University of Technology (CPUT)</p></div><span className="journey-index">01</span></article><article className="journey-item"><div className="journey-marker"><BriefcaseBusiness size={19} /></div><div><span className="journey-date">SOFTWARE ENGINEERING &amp; QA TRAINING</span><h3>CAPACITI</h3><p>Software Engineering training, including software quality assurance topics.</p></div><span className="journey-index">02</span></article><article className="journey-item"><div className="journey-marker"><Code2 size={19} /></div><div><span className="journey-date">PROJECT-BASED EXPERIENCE</span><h3>Applied software development</h3><p>Practical work across full-stack applications, REST APIs, and relational databases.</p></div><span className="journey-index">03</span></article></div></section>
       <section className="page-section"><div className="section-intro"><div><p className="eyebrow"><span /> PRINCIPLES</p><h2>What I bring to the work.</h2></div></div><Row className="g-3">{[['01', 'Stay curious', 'Keep learning through practical work and thoughtful iteration.'], ['02', 'Make it usable', 'Treat accessibility, clarity, and user flow as core engineering concerns.'], ['03', 'Solve the right thing', 'Ground implementation choices in the problem the product needs to solve.']].map(([number, title, description]) => <Col md={4} key={number}><div className="principle-panel"><span>{number}</span><h3>{title}</h3><p>{description}</p></div></Col>)}</Row></section>
     </Container>
   );
@@ -144,27 +144,30 @@ function ProjectsPage() {
 }
 
 function SkillsPage() {
-  const frameworkNames = new Set(frameworkGroups.flatMap(({ items }) => items.map(({ name }) => name.toLocaleLowerCase())));
-  const coreSkillGroups = skillGroups
-    .filter(({ name }) => !['Frontend development', 'Backend development'].includes(name))
-    .map((group) => ({ ...group, items: group.items.filter((item) => !frameworkNames.has(item.toLocaleLowerCase())) }))
-    .filter(({ items }) => items.length > 0);
+  const technologyCount = skillGroups.reduce((count, group) => count + group.items.length, 0);
 
   return (
     <Container className="page-container">
-      <PageHeading eyebrow="TECHNOVERSE / TOOLKIT" title={<>The tools I use<br /><span>to make things work.</span></>} description="Frameworks, libraries, languages, and tools from my software development experience." />
+      <PageHeading eyebrow="TECHNOVERSE / TOOLKIT" title={<>Tools and practices<br /><span>for the work.</span></>} description="A practical overview of technologies and software quality practices from my project and training experience." />
       <section className="frameworks-section" aria-labelledby="frameworks-heading">
-        <div className="skills-section-heading"><div><p className="eyebrow"><span /> FRAMEWORKS &amp; LIBRARIES</p><h2 id="frameworks-heading">Frameworks &amp; Libraries</h2></div><span className="skills-section-count">13 TECHNOLOGIES</span></div>
-        {frameworkGroups.map((group) => (
+        <div className="skills-section-heading"><div><p className="eyebrow"><span /> TECHNICAL SKILLS</p><h2 id="frameworks-heading">Skills by category</h2></div><span className="skills-section-count">{technologyCount} SKILLS &amp; PRACTICES</span></div>
+        {skillGroups.map((group) => (
           <section className="framework-category" key={group.name} aria-labelledby={`framework-${group.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>
             <div className="framework-category-heading"><div><h3 id={`framework-${group.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>{group.name}</h3><p>{group.description}</p></div><span>{String(group.items.length).padStart(2, '0')}</span></div>
-            <Row className="g-3">{group.items.map((technology) => <Col sm={6} xl={4} key={technology.name}><FrameworkCard technology={technology} /></Col>)}</Row>
+            <Row className="g-3">{group.items.map((technology, index) => <Col sm={6} xl={4} key={technology.name}><FrameworkCard technology={technology} index={index} /></Col>)}</Row>
           </section>
         ))}
       </section>
-      <section className="core-skills-section" aria-labelledby="core-skills-heading">
-        <div className="skills-section-heading"><div><p className="eyebrow"><span /> CORE SKILLS</p><h2 id="core-skills-heading">Languages &amp; practice</h2></div></div>
-        <Row className="g-3 skills-list">{coreSkillGroups.map((group, index) => { const Icon = skillIcons[group.icon] || Code2; return <Col md={6} xl={3} key={group.name}><Card className="skill-card h-100"><Card.Body><div className="skill-card-head"><span className="skill-icon"><Icon size={20} /></span><span className="skill-number">0{index + 1}</span></div><h3>{group.name}</h3><TechnologyChips items={group.items} /></Card.Body></Card></Col>; })}</Row>
+      <section className="testing-evidence" aria-labelledby="testing-evidence-heading">
+        <div>
+          <p className="panel-index">CAPACITI / SOFTWARE QUALITY ASSURANCE</p>
+          <h2 id="testing-evidence-heading">Testing evidence</h2>
+          <p>My training covered manual testing, test planning and case design, functional and API testing, regression testing, and bug reporting.</p>
+        </div>
+        <aside className="testing-evidence-status" aria-label="Evidence availability">
+          <span className="testing-status-label"><i /> EVIDENCE NOT YET PUBLISHED</span>
+          <p>No test plans, cases, defect reports, or execution records are currently available to share. I’ll add genuine, shareable examples here when they are ready.</p>
+        </aside>
       </section>
     </Container>
   );
@@ -186,7 +189,7 @@ function CvPage() {
   return (
     <Container className="page-container">
       <PageHeading eyebrow="TECHNOVERSE / CURRICULUM VITAE" title={<>Ready to contribute.<br /><span>Built to keep learning.</span></>} description="A concise overview of my background, technical focus, and approach to building useful software." />
-      <Row className="g-3 cv-grid"><Col lg={7}><Card className="content-panel h-100"><Card.Body><p className="panel-index">PROFILE / SUMMARY</p><h2>Professional profile</h2><p>Junior Software Developer and ICT Application Development graduate with a strong interest in backend and full-stack development, AI-powered solutions, and practical digital products.</p><ul className="cv-points"><li>Building user-focused web applications and backend systems</li><li>Project experience with application logic, data handling, and API integration</li><li>Working knowledge of Java, JavaScript, Python, PHP, and SQL</li><li>Motivated by clean code, problem-solving, and real-world impact</li></ul></Card.Body></Card></Col><Col lg={5}><Card className="content-panel h-100"><Card.Body><p className="panel-index">EDUCATION / 2025</p><h2>Academic background</h2><p className="education-kicker">Cape Peninsula University of Technology</p><h3>Diploma in ICT Application Development</h3><hr className="panel-rule" /><p className="panel-index">TECHNOLOGY / SELECTED</p><TechnologyChips items={['Java', 'Spring Boot', 'JavaScript', 'React', 'Python', 'PHP', 'MySQL', 'Git', 'REST APIs']} /></Card.Body></Card></Col></Row>
+      <Row className="g-3 cv-grid"><Col lg={7}><Card className="content-panel h-100"><Card.Body><p className="panel-index">PROFILE / SUMMARY</p><h2>Professional profile</h2><p>Junior Software Developer, ICT Application Development graduate from CPUT, and Software Engineering trainee through CAPACITI with practical full-stack project experience.</p><ul className="cv-points"><li>Building web applications, backend features, and REST API integrations</li><li>Working with relational data and application logic</li><li>Training in software quality assurance practices, including test planning and API testing</li><li>Interested in maintainable code, troubleshooting, and continued learning</li></ul></Card.Body></Card></Col><Col lg={5}><Card className="content-panel h-100"><Card.Body><p className="panel-index">EDUCATION / CPUT</p><h2>Academic background</h2><p className="education-kicker">Cape Peninsula University of Technology</p><h3>Diploma in ICT Application Development</h3><hr className="panel-rule" /><p className="panel-index">TECHNOLOGY / SELECTED</p><TechnologyChips items={['Java', 'Spring Boot', 'JavaScript', 'React', 'Python', 'PHP', 'MySQL', 'SQLite', 'Git', 'Postman']} /></Card.Body></Card></Col></Row>
       <div className="cv-actions"><Button href={cvFile} download className="button-primary">Download CV <Download size={16} /></Button><Button as={Link} to="/contact" variant="outline-light" className="button-outline">Contact me <ArrowUpRight size={16} /></Button></div>
     </Container>
   );
@@ -206,14 +209,22 @@ function ProjectDetailPage() {
   const project = projects.find((item) => item.slug === slug);
   if (!project) return <NotFoundPage />;
 
-  const story = [['Problem', project.problem], ['Approach', project.solution], ['What I developed', project.developed], ['Process', project.process], ['Challenge', project.challenge], ['What I learned', project.learned]].filter(([, content]) => content);
+  const story = [
+    ['Problem', project.problem],
+    ['Frontend architecture', project.architecture?.frontend],
+    ['Backend architecture', project.architecture?.backend],
+    ['Database', project.architecture?.database],
+    ['API integrations', project.architecture?.api],
+    ['Challenge', project.challenge],
+    ['Approach and solution', project.solution]
+  ].filter(([, content]) => content);
 
   return (
     <Container className="page-container project-detail-page">
       <Link to="/projects" className="back-link"><ArrowRight size={16} /> All selected work</Link>
       <div className="detail-heading"><div><p className="eyebrow"><span /> PROJECT / {project.badge}</p><h1>{project.name}</h1><p className="page-lede">{project.summary}</p></div><div className="detail-links">{project.repository && <Button href={project.repository} target="_blank" rel="noreferrer" className="button-outline"><GitBranch size={16} /> GitHub <ArrowUpRight size={15} /></Button>}{project.demo && <Button href={project.demo} target="_blank" rel="noreferrer" className="button-primary">Live demo <ArrowUpRight size={15} /></Button>}</div></div>
       <ProjectCard project={project} index={0} visualOnly />
-      <Row className="g-4 detail-content"><Col lg={4}><Card className="detail-sidecard"><Card.Body><p className="panel-index">PROJECT SNAPSHOT</p><h2>Technologies</h2><TechnologyChips items={project.technologies} /><hr className="panel-rule" /><p className="education-kicker">My role</p><p className="mb-0">{project.role}</p></Card.Body></Card></Col><Col lg={8}><Card className="content-panel overview-panel"><Card.Body><p className="panel-index">OVERVIEW / 01</p><h2>Project overview</h2><p>{project.overview}</p>{project.features?.length > 0 && <><h3 className="feature-heading">Key features</h3><ul className="feature-list">{project.features.map((feature) => <li key={feature}><span>+</span>{feature}</li>)}</ul></>}</Card.Body></Card><Row className="g-3 mt-1">{story.map(([title, content], index) => <Col md={6} key={title}><Card className="story-card h-100"><Card.Body><span className="story-index">0{index + 2}</span><h3>{title}</h3><p>{content}</p></Card.Body></Card></Col>)}</Row></Col></Row>
+      <Row className="g-4 detail-content"><Col lg={4}><Card className="detail-sidecard"><Card.Body><p className="panel-index">PROJECT SNAPSHOT</p><h2>Technologies used</h2>{project.technologies.length > 0 ? <TechnologyChips items={project.technologies} /> : <p>{project.technologyNote}</p>}{project.technologyNote && project.technologies.length > 0 && <p className="detail-source-note">{project.technologyNote}</p>}<hr className="panel-rule" /><p className="education-kicker">My role</p><p>{project.role}</p>{project.repositoryStatus && <p className="detail-source-note">{project.repositoryStatus}</p>}</Card.Body></Card></Col><Col lg={8}><Card className="content-panel overview-panel"><Card.Body><p className="panel-index">OVERVIEW / 01</p><h2>Project overview</h2><p>{project.overview}</p>{project.features?.length > 0 && <><h3 className="feature-heading">Main functionality</h3><ul className="feature-list">{project.features.map((feature) => <li key={feature}><span>+</span>{feature}</li>)}</ul></>}</Card.Body></Card><Row className="g-3 mt-1">{story.map(([title, content], index) => <Col md={6} key={title}><Card className="story-card h-100"><Card.Body><span className="story-index">0{index + 2}</span><h3>{title}</h3><p>{content}</p></Card.Body></Card></Col>)}</Row></Col></Row>
     </Container>
   );
 }
