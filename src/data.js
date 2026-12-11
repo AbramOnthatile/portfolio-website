@@ -9,7 +9,7 @@ const certificateUrl = (fileName) => {
   return entry?.[1] ?? '#';
 };
 
-export const profileImage = new URL('../assets/profile.jpeg', import.meta.url).href;
+export const profileImage = new URL('../assets/profile.jpg', import.meta.url).href;
 export const cvFile = new URL('../cv/abram-onthatile-mohlamonyane-CV-v20261012.pdf', import.meta.url).href;
 
 export const projects = [
